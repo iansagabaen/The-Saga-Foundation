@@ -26,11 +26,18 @@ const App: React.FC = () => {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
-    
-    fetch("/", {
+
+    const data = {
+      firstName: formData.get("firstName"),
+      lastName: formData.get("lastName"),
+      email: formData.get("email"),
+      message: formData.get("message"),
+    };
+
+    fetch("/.netlify/functions/send-inquiry-email", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(formData as any).toString(),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
     })
       .then(() => setFormSubmitted(true))
       .catch((error) => {
@@ -91,11 +98,11 @@ const App: React.FC = () => {
                   {link.name}
                 </a>
               ))}
-              <a 
+              <a
                 href="#scholarship"
                 className="bg-blue-600 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20 hover:scale-105 transition-all active:scale-95"
               >
-                Apply for Scholarship
+                Join the Founding Effort
               </a>
             </div>
 
@@ -137,7 +144,7 @@ const App: React.FC = () => {
                     onClick={() => setIsMenuOpen(false)}
                     className="block w-full text-center bg-blue-600 text-white px-6 py-3 rounded-lg font-bold"
                   >
-                    Apply for Scholarship
+                    Join the Founding Effort
                   </a>
                 </div>
               </div>
@@ -172,11 +179,11 @@ const App: React.FC = () => {
                 The Saga Foundation is an annual scholarship fund dedicated to supporting graduating seniors of Overfelt High School, rooted in the values of discipline, resilience, and leadership.
               </motion.p>
               <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
-                <a 
-                  href="#scholarship" 
+                <a
+                  href="#scholarship"
                   className="inline-flex items-center justify-center bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all group"
                 >
-                  Apply for Scholarship
+                  Join the Founding Effort
                   <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
                 <a 
@@ -289,7 +296,7 @@ const App: React.FC = () => {
               </div>
               <h4 className="text-2xl font-serif font-medium text-slate-100 mb-4">Who Should Apply</h4>
               <p className="text-slate-400 leading-relaxed font-medium">
-                You are a current senior at Overfelt High School with a cumulative GPA of at least 3.0. While we have a special mission to support students of Filipino-American heritage, this scholarship is open to every graduating Royal. We are looking for students who show a commitment to academic growth and have a history of overcoming challenges through resilience.
+                You are a current senior at Overfelt High School with a cumulative GPA of at least 3.0. While our story is rooted in the Filipino-American experience, this scholarship welcomes every graduating Royal who shares our values. We are looking for students who show a commitment to academic growth and have a history of overcoming challenges through resilience.
               </p>
             </motion.div>
 
@@ -315,7 +322,7 @@ const App: React.FC = () => {
               <div className="max-w-xl">
                 <h4 className="text-3xl font-serif font-medium mb-4 text-slate-100">How to Get Started</h4>
                 <p className="text-slate-400 text-lg font-medium">
-                  Applications for the 2026 academic year will begin in early 2026. We are currently syncing our timeline with the official Overfelt scholarship cycle to make the process as easy as possible for you. If you want to be the first to know when the portal opens, use the contact form below to send us an inquiry.
+                  We're currently building the fund and will open applications once we're ready to award scholarships. We're targeting our first cycle in 2027. If you'd like to be involved as we launch, use the contact form below to send us an inquiry.
                 </p>
               </div>
               <a 
@@ -337,13 +344,13 @@ const App: React.FC = () => {
               <h2 className="text-sm font-bold text-blue-400 tracking-widest uppercase mb-4">Trust & Transparency</h2>
               <h3 className="text-4xl font-serif font-medium text-slate-100 mb-6">A Sustainable Legacy</h3>
               <p className="text-lg text-slate-400 mb-8 leading-relaxed font-medium">
-                The Saga Foundation operates as a <strong>Donor Advised Fund (DAF)</strong> of Franklin Templeton. This structure ensures that all contributions are managed with the highest level of professional oversight and legal compliance.
+                We're building the Saga Foundation as a <strong>Donor Advised Fund (DAF)</strong> of Franklin Templeton. Once we've launched, this structure will ensure all contributions are managed with professional oversight and legal compliance. For now, we're in the founding phase, raising our initial fund.
               </p>
               <ul className="grid sm:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
                 {[
-                  "Operates within a 501(c)(3) public charity",
-                  "Immediate tax deduction for all donors",
-                  "Professional asset management and growth",
+                  "Will operate within a 501(c)(3) public charity",
+                  "Will offer immediate tax deduction to donors (once active)",
+                  "Professional asset management through Franklin Templeton",
                   "Transparent reporting and grant distribution"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-slate-400 font-medium">
@@ -379,14 +386,10 @@ const App: React.FC = () => {
             <div id="donate" className="bg-slate-800/50 backdrop-blur-md text-slate-100 p-10 rounded-[40px] border border-slate-700">
               <h4 className="text-2xl font-serif font-medium mb-6">Scholarship Inquiry</h4>
               {!formSubmitted ? (
-                <form 
-                  name="scholarship-inquiry" 
-                  method="POST" 
-                  data-netlify="true"
+                <form
                   onSubmit={handleFormSubmit}
                   className="space-y-4"
                 >
-                  <input type="hidden" name="form-name" value="scholarship-inquiry" />
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">First Name</label>
