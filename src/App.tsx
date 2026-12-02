@@ -477,6 +477,7 @@ const App: React.FC = () => {
             <div className="text-sm text-center md:text-right">
               <p>© {new Date().getFullYear()} The Saga Foundation. All rights reserved.</p>
               <p className="mt-1">A Donor Advised Fund of Franklin Templeton Charitable.</p>
+              <p className="mt-1">Built by <a href="https://iansagabaen.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-white transition-colors">Ian Sagabaen</a></p>
             </div>
           </div>
         </div>
