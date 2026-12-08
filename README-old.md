@@ -145,7 +145,7 @@ The contact form is powered by **Netlify Forms**.
 2. **Go to:** Site Settings → Build & deploy → Post-processing
 3. **Add notification:** Email notification
    - Event: New form submission
-   - Email: `iansagabaen@gmail.com`
+   - Email: `hi@iansagabaen.com`
 
 ### View Submissions
 - **Netlify Dashboard:** Forms tab → scholarship-inquiry
@@ -191,7 +191,7 @@ The contact form is powered by **Netlify Forms**.
 For issues or updates:
 1. Check the Netlify dashboard (build logs, form submissions)
 2. Review this README for common tasks
-3. Contact: Ian Sagabaen (iansagabaen@gmail.com)
+3. Contact: Ian Sagabaen (hi@iansagabaen.com)
 
 ---
 
